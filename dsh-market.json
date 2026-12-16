@@ -20,12 +20,12 @@
       },
       "versions": [
         {
-          "version": "1.0.0",
-          "publishTimestamp": 1797384189,
+          "version": "1.0.1",
+          "publishTimestamp": 1797389042,
           "source": {
             "type": "git",
             "url": "https://github.com/QtePP/Harmony-Reduced-Instruction.git",
-            "commit": "59cf6eea93f5fbdde8c87372a9b03434e042bd10"
+            "commit": "f0cca4807e63e8d143c1a894c29cdec86cfbdda4"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.2 <0.4.0"
