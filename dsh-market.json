@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Harmony RI for DSH",
+    "zh": "Harmony RI 插件索引"
+  },
+  "plugins": [
+    {
+      "name": "dsh-harmony-ri",
+      "title": {
+        "en": "Harmony Reduced Instruction",
+        "zh": "鸿蒙精简指令集"
+      },
+      "description": {
+        "en": "Use harmony_ri to preview and run taps and swipes, inspect controls and read HarmonyOS logs.",
+        "zh": "用 harmony_ri 预演和执行点击、滑动等动作，检查鸿蒙设备控件，读取 HiLog 日志。"
+      },
+      "repository": {
+        "url": "https://github.com/QtePP/Harmony_-Reduced_Instruction"
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1797384189,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/QtePP/Harmony_-Reduced_Instruction.git",
+            "commit": "59cf6eea93f5fbdde8c87372a9b03434e042bd10"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-alpha.2 <0.4.0"
+          }
+        }
+      ]
+    }
+  ]
+}
