@@ -1,0 +1,10 @@
+{
+  "name": "inspect-layout",
+  "steps": [
+    {"op": "mark", "label": "before"},
+    {"op": "layout", "limit": 6},
+    {"op": "wait", "ms": 250},
+    {"op": "layout", "limit": 6},
+    {"op": "mark", "label": "after"}
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "name": "dsh-harmony-ri",
+  "version": "1.0.0",
+  "description": "HarmonyOS device control and verified bidirectional HDC exchanges for DSH and Codex",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "bin": { "hri": "./bin/hri.mjs" },
+  "files": [
+    "index.mjs", "adapter.mjs", "cordis.patch.yml", "locale/*.json", "icon.svg", "bin/hri.mjs",
+    "hri", "hri.cmd", "hri.py", "harmony_ri/*.py", "skills/harmony-ri", "device/*.ets",
+    "examples/*.json", "docs/*.md", "scripts/health.mjs", "scripts/smoke.mjs", "scripts/install-codex.py", "scripts/host-check.mjs", "CHANGELOG.md", "LICENSE"
+  ],
+  "engines": { "node": ">=20.3", "dsh": ">=0.2.2-alpha.2 <0.4.0" },
+  "repository": { "type": "git", "url": "https://github.com/QtePP/Harmony_-Reduced_Instruction.git" },
+  "homepage": "https://github.com/QtePP/Harmony_-Reduced_Instruction#readme",
+  "keywords": ["dsh-plugin", "harmonyos", "hdc", "uitest", "codex"],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "health": "node scripts/health.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "gpp": {
+      "manifestVersion": "gpp1",
+      "namespace": "harmony",
+      "scope": { "global": true },
+      "capabilities": { "tools": ["harmony_ri"], "services": [], "events": [], "slots": [], "commands": [], "skills": [] },
+      "requires": [{ "name": "tools", "range": ">=0.1" }],
+      "provides": [],
+      "context": {
+        "promptBytes": 0, "toolSchemaBytes": 1600, "perTurnBytes": 0, "priority": 40,
+        "dedup": true, "dedupMechanism": "One registered tool, no per-turn instructions", "eventSubscriptions": []
+      },
+      "config": { "version": 1, "keys": [], "migrations": [] },
+      "permissions": [
+        { "kind": "subprocess", "scope": "Python 3.9+ and HDC, with fixed entry point and validated argv" },
+        { "kind": "fs", "scope": "Local run receipts, screenshots, shared per-device locks and transient transfer files" },
+        { "kind": "shell", "scope": "Fixed HDC device commands on a user-authorized HarmonyOS target only" }
+      ],
+      "highPrivilege": true,
+      "statePaths": ["~/.harmony-ri/**", "~/.harmony-device/locks/*.lock"],
+      "limits": { "toolTimeoutMs": 150000, "maxSubprocesses": 2 },
+      "smoke": { "command": "node scripts/smoke.mjs", "expectExitCode": 0 },
+      "smokeDeps": ["Python 3.9+"],
+      "installScripts": [],
+      "retainState": true,
+      "health": { "command": "node scripts/health.mjs", "expect": { "ok": "boolean", "version": "string", "configSource": "object", "capabilities": "object" } }
+    }
+  }
+}

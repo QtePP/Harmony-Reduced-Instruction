@@ -1,0 +1,4 @@
+interface:
+  display_name: "Harmony RI"
+  short_description: "预演鸿蒙设备的点击、滑动和场景序列，核查控件与 HiLog 回执"
+  default_prompt: "请用 $harmony-ri 离线预演测试页面的右滑操作，列出执行前需要确认的设备和动作。"

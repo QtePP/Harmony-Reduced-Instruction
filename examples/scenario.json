@@ -1,0 +1,18 @@
+{
+  "name": "list-detail-return",
+  "steps": [
+    {"op":"wait_for","id":"test_list"},
+    {"op":"expect","id":"test_list","count":1,"enabled":true},
+    {"op":"swipe","direction":"up","container_id":"test_list","speed":1000},
+    {"op":"wait_for","id":"test_item_3"},
+    {"op":"expect","id":"test_item_3","count":1,"enabled":true},
+    {"op":"mark","label":"open_detail"},
+    {"op":"tap","id":"test_item_3"},
+    {"op":"wait_for","id":"test_detail"},
+    {"op":"expect","id":"test_detail","count":1},
+    {"op":"wait","ms":500},
+    {"op":"back"},
+    {"op":"wait_for","id":"test_list"},
+    {"op":"expect","id":"test_list","count":1}
+  ]
+}
