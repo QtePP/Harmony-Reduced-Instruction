@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const script = fileURLToPath(new URL('../scripts/market.mjs', import.meta.url))
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
-const source = 'https://github.com/QtePP/Harmony_-Reduced_Instruction.git'
+const source = 'https://github.com/QtePP/Harmony-Reduced-Instruction.git'
 const sha = '0123456789abcdef0123456789abcdef01234567'
 const seconds = '1780000000'
 
@@ -22,6 +22,24 @@ function generate() {
   assert.equal(result.stderr, '')
   return result.stdout
 }
+
+test('installation URLs, homepage and checkout folder use the same published repository', () => {
+  const web = source.slice(0, -4)
+  const slug = web.split('github.com/')[1]
+  const rawIndex = 'https://raw.githubusercontent.com/' + slug + '/main/dsh-market.json'
+  const read = name => readFileSync(new URL('../' + name, import.meta.url), 'utf8')
+  assert.equal(pkg.repository.url, source)
+  assert.equal(pkg.homepage, web + '#readme')
+  assert.ok(read('README.md').includes('git clone ' + source))
+  assert.ok(read('README.md').includes('cd ' + slug.split('/')[1]))
+  for (const name of ['README.md', 'docs/market.md']) {
+    const doc = read(name)
+    assert.ok(doc.includes(rawIndex))
+    for (const match of doc.matchAll(/https:\/\/(?:raw\.githubusercontent\.com|github\.com)\/QtePP\/([\w.-]+)/g)) {
+      assert.equal(match[1].replace(/\.git$/, ''), slug.split('/')[1])
+    }
+  }
+})
 
 test('generate one reproducible format-1 Git bundle from the package manifest', () => {
   const output = generate()
@@ -79,7 +97,7 @@ if (process.env.DSH_MARKET_VALIDATOR) {
   test('official DSH parser resolves the exact pinned pnpm install target', async () => {
     const { parseMarketIndex, marketInstallTarget } =
       await import(pathToFileURL(process.env.DSH_MARKET_VALIDATOR).href)
-    const url = 'https://raw.githubusercontent.com/QtePP/Harmony_-Reduced_Instruction/main/dsh-market.json'
+    const url = 'https://raw.githubusercontent.com/QtePP/Harmony-Reduced-Instruction/main/dsh-market.json'
     const index = parseMarketIndex(JSON.parse(generate()), url)
     const [plugin] = index.plugins
     assert.deepEqual(marketInstallTarget(plugin.name, plugin.versions[0]), {

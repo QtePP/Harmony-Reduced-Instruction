@@ -3,14 +3,16 @@
 在 DSH 当前使用的配置中，打开「插件 → 实验性插件 → 自定义插件索引」，再到「发现 → 添加索引源」填入下面的地址。
 
 ```text
-https://raw.githubusercontent.com/QtePP/Harmony_-Reduced_Instruction/main/dsh-market.json
+https://raw.githubusercontent.com/QtePP/Harmony-Reduced-Instruction/main/dsh-market.json
 ```
+
+如果已经添加过更名前的地址，请在 DSH 中把索引源更新为上面的地址并刷新。包名和工具名保持不变。
 
 选择 `dsh-harmony-ri`，确认版本、仓库和完整提交号后安装并启用。首次使用时检查工具列表中的 `harmony_ri`。索引页面只展示可安装的版本，设备连接和动作结果需要单独验证。索引只对添加它的 DSH 配置生效。
 
 ## 发布流程
 
-仓库根目录按 DSH 组合包协议提供 `package.json`、`dsh.bundle.patch` 指向的补丁和可直接加载的插件入口。补丁中注册的包名应与 `dsh-harmony-ri` 一致。市场索引使用格式 1，安装源固定到包含完整插件的 Git 提交。索引可以随 `main` 更新，安装时 DSH 会将所选版本转换为 `git+https://github.com/QtePP/Harmony_-Reduced_Instruction.git#<完整提交号>`。
+仓库根目录按 DSH 组合包协议提供 `package.json`、`dsh.bundle.patch` 指向的补丁和可直接加载的插件入口。补丁中注册的包名应与 `dsh-harmony-ri` 一致。市场索引使用格式 1，安装源固定到包含完整插件的 Git 提交。索引可以随 `main` 更新，安装时 DSH 会将所选版本转换为 `git+https://github.com/QtePP/Harmony-Reduced-Instruction.git#<完整提交号>`。
 
 在 **Git Bash** 中进入仓库根目录，先提交并测试插件本身。下面的命令以这个提交的时间作为该版本的发布时间。需要指定正式发布时间时，可将 `seconds` 换为相应的 Unix 秒数。
 

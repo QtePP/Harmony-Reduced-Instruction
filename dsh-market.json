@@ -16,7 +16,7 @@
         "zh": "用 harmony_ri 预演和执行点击、滑动等动作，检查鸿蒙设备控件，读取 HiLog 日志。"
       },
       "repository": {
-        "url": "https://github.com/QtePP/Harmony_-Reduced_Instruction"
+        "url": "https://github.com/QtePP/Harmony-Reduced-Instruction"
       },
       "versions": [
         {
@@ -24,7 +24,7 @@
           "publishTimestamp": 1797384189,
           "source": {
             "type": "git",
-            "url": "https://github.com/QtePP/Harmony_-Reduced_Instruction.git",
+            "url": "https://github.com/QtePP/Harmony-Reduced-Instruction.git",
             "commit": "59cf6eea93f5fbdde8c87372a9b03434e042bd10"
           },
           "engines": {

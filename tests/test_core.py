@@ -281,7 +281,8 @@ class Contract(OfflineCase):
             },
         }
         self.assertEqual(set(examples), MUTATING)
-        self.assertEqual(VERSION, "1.0.0")
+        manifest = Path(__file__).resolve().parents[1] / "package.json"
+        self.assertEqual(VERSION, json.loads(manifest.read_bytes())["version"])
         self.assertEqual(len(catalog()), 22)
         self.assertEqual(SCENE_ONLY, {"mark", "wait", "expect"})
         for tool in catalog():
@@ -325,7 +326,7 @@ class Contract(OfflineCase):
         ):
             response = call("run", dict(p, **changes, execute=True, plan_id=plan))
             self.assertEqual(response["error"]["code"], "PLAN_CHANGED")
-        with patch("harmony_ri.runtime.VERSION", "1.0.1"):
+        with patch("harmony_ri.runtime.VERSION", VERSION + "-other"):
             self.assertEqual(
                 call("run", dict(p, execute=True, plan_id=plan))["error"]["code"], "PLAN_CHANGED"
             )

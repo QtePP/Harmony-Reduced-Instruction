@@ -1,6 +1,6 @@
 {
   "name": "dsh-harmony-ri",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "HarmonyOS device control and verified bidirectional HDC exchanges for DSH and Codex",
   "type": "module",
   "main": "./index.mjs",
@@ -18,8 +18,8 @@
     "examples/*.json", "docs/*.md", "scripts/health.mjs", "scripts/smoke.mjs", "scripts/install-codex.py", "scripts/host-check.mjs", "CHANGELOG.md", "LICENSE"
   ],
   "engines": { "node": ">=20.3", "dsh": ">=0.2.2-alpha.2 <0.4.0" },
-  "repository": { "type": "git", "url": "https://github.com/QtePP/Harmony_-Reduced_Instruction.git" },
-  "homepage": "https://github.com/QtePP/Harmony_-Reduced_Instruction#readme",
+  "repository": { "type": "git", "url": "https://github.com/QtePP/Harmony-Reduced-Instruction.git" },
+  "homepage": "https://github.com/QtePP/Harmony-Reduced-Instruction#readme",
   "keywords": ["dsh-plugin", "harmonyos", "hdc", "uitest", "codex"],
   "scripts": {
     "test": "node --test tests/*.test.mjs",

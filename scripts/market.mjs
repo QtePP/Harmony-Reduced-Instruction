@@ -1,8 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 
-const repository = 'https://github.com/QtePP/Harmony_-Reduced_Instruction'
-
 function makeIndex(commit, seconds) {
   if (typeof commit !== 'string' || !/^[0-9a-f]{40}$/.test(commit)) {
     throw new Error('Expected a full lowercase 40-hex Git commit SHA.')
@@ -14,9 +12,13 @@ function makeIndex(commit, seconds) {
   if (pkg.name !== 'dsh-harmony-ri' || !pkg.dsh?.bundle?.patch) {
     throw new Error('Expected the dsh-harmony-ri bundle at the repository root.')
   }
-  if (pkg.repository?.url !== repository + '.git') {
-    throw new Error('The package repository does not match the release source.')
+  const source = pkg.repository?.url
+  if (pkg.repository?.type !== 'git' || typeof source !== 'string' ||
+      !/^https:\/\/github\.com\/QtePP\/[a-zA-Z0-9_.-]+\.git$/.test(source)) {
+    throw new Error('Expected an HTTPS GitHub source under QtePP.')
   }
+  const repository = source.slice(0, -4)
+  if (pkg.homepage !== repository + '#readme') throw new Error('Repository and homepage differ.')
   const dsh = pkg.engines?.dsh
   return {
     format: 1,

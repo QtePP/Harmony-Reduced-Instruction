@@ -1,6 +1,6 @@
 """Host-side API for authorized HarmonyOS automation."""
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 __all__ = ["call", "DeviceError", "Recording", "VERSION"]
 
 

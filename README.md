@@ -2,7 +2,7 @@
 
 鸿蒙端侧指令集。DSH 用一个原生工具 `harmony_ri`，Codex 用 `hri` 命令行，两者执行同一套 Python 指令和校验规则。支持已通过 HDC 授权的 HarmonyOS 手机和平板。
 
-**[DSH 插件索引](https://raw.githubusercontent.com/QtePP/Harmony_-Reduced_Instruction/main/dsh-market.json) · [安装包](https://github.com/QtePP/Harmony_-Reduced_Instruction/releases/latest) · [指令和协议](docs/DETAIL.md) · [双向通信](docs/bridge.md) · [验证范围](docs/validation.md)**
+**[DSH 插件索引](https://raw.githubusercontent.com/QtePP/Harmony-Reduced-Instruction/main/dsh-market.json) · [安装包](https://github.com/QtePP/Harmony-Reduced-Instruction/releases/latest) · [指令和协议](docs/DETAIL.md) · [双向通信](docs/bridge.md) · [验证范围](docs/validation.md)**
 
 ## 如何控制设备
 
@@ -16,14 +16,14 @@
 在 DSH 的「插件」中添加[自定义索引源](docs/market.md)，搜索 **鸿蒙精简指令集**，选中 `dsh-harmony-ri` 并启用。支持本地目录安装的客户端也可以直接选择本仓库根目录。
 
 ```text
-https://raw.githubusercontent.com/QtePP/Harmony_-Reduced_Instruction/main/dsh-market.json
+https://raw.githubusercontent.com/QtePP/Harmony-Reduced-Instruction/main/dsh-market.json
 ```
 
 使用有独立 CLI 的 DSH 时，可以指定一个测试 profile，从已下载的本地目录安装。桌面版请使用应用内插件管理，不要把普通 CLI 的测试 profile 当作桌面配置。
 
 ```bash
-git clone https://github.com/QtePP/Harmony_-Reduced_Instruction.git
-dsh plugin --profile harmony-test add ./Harmony_-Reduced_Instruction
+git clone https://github.com/QtePP/Harmony-Reduced-Instruction.git
+dsh plugin --profile harmony-test add ./Harmony-Reduced-Instruction
 dsh --profile harmony-test --dump-config
 ```
 
@@ -48,7 +48,7 @@ dsh --profile harmony-test --dump-config
 电脑需有原生 Python 3.9 或更高版本，真机操作另需已授权的 HDC。安装 DSH 组合包时由宿主提供 Node，单独执行 Bash 命令不需要 Node。Python 核心只用标准库。环境中找不到解释器或 HDC 时，设置 `HRI_PYTHON` 与 `HARMONY_HDC` 为受信任的绝对路径。桌面版须能读到这些环境变量。
 
 ```bash
-cd Harmony_-Reduced_Instruction
+cd Harmony-Reduced-Instruction
 bash hri --version
 bash hri --json catalog
 bash hri --json catalog --name tap
